@@ -1,41 +1,94 @@
-# Virtual Display Driver — Educational Guide & Reference Notes
+<div align="center">
 
-Technical documentation, configuration checklists, and troubleshooting notes for **Virtual Display Driver (VDD)** setups on Windows. Full walkthroughs and updated guides are hosted at [virtualdisplaydriver.com](https://virtualdisplaydriver.com/).
+# Virtual Display Driver
+
+**Educational guide and reference notes for virtual display setups on Windows**
+
+![Guide](https://img.shields.io/badge/Guide-Unofficial-lightgrey)
+![Platform](https://img.shields.io/badge/Platform-Windows-informational)
+
+</div>
+
+---
+
+A virtual display driver creates a software-defined monitor, so a PC can render resolutions and refresh rates without a physical screen plugged in. Common use cases include headless servers, game streaming with Sunshine/Moonlight, VR desktop views and multi-monitor remote work.
+
+> **Unofficial guide repository:** This repository is an independent guide maintained for learning purposes. It is not affiliated with the original developers or trademark owners. For full guides and updates, visit [Virtual Display Driver](https://virtualdisplaydriver.com/).
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [How to Use](#how-to-use)
+- [Documentation](#documentation)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
+- [Links](#links)
+- [Disclaimer](#disclaimer)
 
 ## Overview
 
-A virtual display driver creates a software-defined monitor so a PC can render resolutions and refresh rates without a physical screen plugged in. Common use cases include headless servers, game streaming (Sunshine/Moonlight), VR desktop views, and multi-monitor remote work.
+A virtual display driver creates a software-defined monitor, so a PC can render resolutions and refresh rates without a physical screen plugged in. Common use cases include headless servers, game streaming with Sunshine/Moonlight, VR desktop views and multi-monitor remote work.
 
-This repository keeps concise, educational reference notes and verification steps. For detailed setup guides, resolution tables, and troubleshooting articles, visit [virtualdisplaydriver.com](https://virtualdisplaydriver.com/).
+## Features
 
-## Clean Visual Standards
+- Headless PC setups without a physical monitor
+- Custom resolutions and refresh rates for streaming
+- Works alongside Sunshine/Moonlight game streaming
+- Useful for VR desktops and remote work
+- Verification checklists for clean installs
 
-All screenshots inside `docs/screenshots/` follow strict documentation rules:
-- Captured directly from clean local test systems.
-- Free of external watermarks, third-party site names, competitor logos, or unrelated browser bars.
-- Cropped strictly to the relevant Windows settings panel, Device Manager entry, or display output.
+## Quick Start
 
-### Included Visuals
+1. Use a supported 64-bit Windows build with Administrator privileges.
+2. Install the virtual display adapter and confirm it appears in Device Manager.
+3. Set your resolution and refresh rate in Windows Display Settings.
+4. Confirm the GPU rendering your virtual display session.
 
-- `docs/screenshots/vdd-device-manager-status.webp` — Virtual display adapter status under Device Manager.
-- `docs/screenshots/vdd-resolution-settings.webp` — Custom resolution and scaling options in Windows Display Settings.
-- `docs/screenshots/vdd-refresh-rate-check.webp` — Active refresh rate and adapter properties verification.
+Full details are in the [Installation Guide](docs/installation.md).
 
-## Basic Setup & Verification Checklist
+## How to Use
 
-1. **Check Windows Architecture & Permissions:** Confirm you are running a supported 64-bit Windows build with Administrator privileges before installing or testing display adapters.
-2. **Verify Adapter Installation:** Open Device Manager → **Display adapters** and confirm the virtual display adapter shows as active without a yellow warning icon (Code 39 or Code 43).
-3. **Set Resolution & Refresh Rate:** Go to Windows **Display Settings** → **Advanced display** and select a supported mode (for example, `1920x1080 @ 60Hz` or `2560x1440 @ 120Hz`) before enabling higher custom modes.
-4. **Confirm GPU Assignment:** On dual-GPU systems (integrated + dedicated), verify that the intended GPU is rendering the virtual display session for smooth streaming performance.
+- Set the virtual display as Primary or Extended, depending on your streaming setup.
+- Match the virtual display resolution to your streaming client.
+- Use clean screenshots from your own system when documenting issues.
 
-## Common Issues & Quick Fixes
+See the [Usage Guide](docs/usage.md) for more detail.
 
-- **Black Screen or No Signal on Stream:** Check that the virtual display is set as **Primary** or **Extended** cleanly and matches the encoder resolution of your streaming client.
-- **Custom Resolution Missing:** Re-check the configuration file syntax, verify there are no trailing spaces or invalid refresh rates, and restart the display adapter from Device Manager.
-- **Driver Signature Warning:** Only use clean, verified driver packages and review Windows security prompts carefully before proceeding.
-- **Cursor Stuck or Wrong Scaling:** Align Windows DPI scaling (`100%` or `125%`) between the virtual display and your client device.
+## Documentation
 
-## Documentation & Attribution
+| Guide | Description |
+| --- | --- |
+| [Installation](docs/installation.md) | Step-by-step setup |
+| [Usage](docs/usage.md) | Everyday use and tips |
+| [FAQ](docs/faq.md) | Common questions, answered |
+| [Troubleshooting](docs/troubleshooting.md) | Fixes for common problems |
 
-- Full educational guides and troubleshooting notes: [https://virtualdisplaydriver.com/](https://virtualdisplaydriver.com/)
-- Note: This repository provides independent educational documentation and verification notes. All trademarks and upstream open-source driver code belong to their respective maintainers.
+## FAQ
+
+**Why use a virtual display?**
+It lets a headless or streaming PC render at the resolution and refresh rate your client needs.
+
+**Which resolutions can I use?**
+Common modes include 1920x1080 @ 60Hz and 2560x1440 @ 120Hz, subject to your GPU and driver.
+
+**Where are the full guides?**
+Step-by-step walkthroughs are maintained on the website below.
+
+More answers are in the [FAQ](docs/faq.md).
+
+## Troubleshooting
+
+- **Black screen on stream:** Check the virtual display is set as Primary or Extended cleanly and matches the encoder resolution.
+- **Custom resolution missing:** Re-check configuration syntax, remove trailing spaces, and restart the adapter in Device Manager.
+- **Driver signature warning:** Only use clean, verified driver packages and review Windows security prompts carefully.
+- **Cursor stuck or wrong scaling:** Align Windows DPI scaling between the virtual display and your client device.
+
+## Links
+
+- [Virtual Display Driver](https://virtualdisplaydriver.com/) — guide website
+
+## Disclaimer
+
+This is an independent educational guide. All trademarks and software belong to their respective owners. Always download software from official sources and follow the applicable terms and local laws.
